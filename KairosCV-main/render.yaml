@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kairoscv
+    env: node
+    plan: free
+    buildCommand: corepack enable && corepack prepare pnpm@latest --activate && pnpm install --no-frozen-lockfile && pnpm run build
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+    region: oregon
+
